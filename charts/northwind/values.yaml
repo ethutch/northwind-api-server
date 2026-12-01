@@ -16,6 +16,12 @@ javaToolOptions: >-
   -Xmx1g
   -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=127.0.0.1:5006
 
+keycloak:
+  enabled: true
+  issuer: "http://host.docker.internal:8180/realms/northwind"
+  jwksUri: "http://host.docker.internal:8180/realms/northwind/protocol/openid-connect/certs"
+  clientId: "northwind"  
+
 replicaCount: 1
 
 image:

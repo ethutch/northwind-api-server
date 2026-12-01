@@ -1,0 +1,8 @@
+$kind: http-request
+url: http://localhost:8080/api/v1/customer/ALFKI
+method: GET
+headers:
+  - key: Authorization
+    value: Bearer {{jwt}}
+    disabled: true
+order: 5000

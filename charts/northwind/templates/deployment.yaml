@@ -42,8 +42,26 @@ spec:
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           env:
-            - name : JAVA_TOOL_OPTIONS
+            {{- if .Values.javaToolOptions }}
+            - name: JAVA_TOOL_OPTIONS
               value: {{ .Values.javaToolOptions | quote }}
+            {{- end }}
+            {{- with .Values.keycloak }}
+            - name: KEYCLOAK_ENABLED
+              value: {{ .enabled | default false | quote }}
+            {{- if .issuer }}
+            - name: KEYCLOAK_ISSUER
+              value: {{ .issuer | quote }}
+            {{- end }}
+            {{- if .jwksUri }}
+            - name: KEYCLOAK_JWKS_URI
+              value: {{ .jwksUri | quote }}
+            {{- end }}
+            {{- if .clientId }}
+            - name: KEYCLOAK_CLIENT_ID
+              value: {{ .clientId | quote }}
+            {{- end }}
+            {{- end }}
           ports:
             - name: http
               containerPort: {{ .Values.service.port }}

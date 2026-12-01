@@ -1,0 +1,45 @@
+$kind: http-request
+url: http://localhost:8080/api/v1/orders
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{jwt}}
+    disabled: true
+body:
+  type: json
+  content: |-
+    {
+        "customerId": "VINET",
+        "employeeId": 5,
+        "orderDate": "2026-05-07",
+        "requiredDate": "2026-05-01",
+        "shippedDate": "2026-05-05",
+        "freight": 32.38,
+        "shipName": "Vins et alcools Chevalier",
+        "shipAddress": "59 rue de l'Abbaye",
+        "shipCity": "Reims",
+        "shipRegion": null,
+        "shipPostalCode": "51100",
+        "shipCountry": "France",
+        "orderDetails": [
+            {
+                "productId": 42,
+                "unitPrice": 9.8,
+                "quantity": 10,
+                "discount": 0.0
+            },
+            {
+                "productId": 11,
+                "unitPrice": 14.0,
+                "quantity": 12,
+                "discount": 0.0
+            },
+            {
+                "productId": 72,
+                "unitPrice": 34.8,
+                "quantity": 5,
+                "discount": 0.0
+            }
+        ]
+    }
+order: 9000

@@ -27,9 +27,9 @@ public class OrderControllerImpl implements OrderController {
 	/**
 	 * Get all orders. Not the most practical of all endpoints
 	 *
-	 * @param pageable  Pageable restrictions.
+	 * @param pageable          Pageable restrictions.
 	 * @param includeDetails    Control loading of detail lines
-	 * @return          Page of all orders.
+	 * @return                  Page of all orders.
 	 */
 		@Override
 		@PreAuthorize("hasRole('USER')")
@@ -46,9 +46,9 @@ public class OrderControllerImpl implements OrderController {
 	/**
 	 * Get a specific order by ID
 	 *
-	 * @param id    The Order ID
+	 * @param id               The Order ID
 	 * @param includeDetails   Control loading of detail lines
-	 * @return      OrderVO Requested Order
+	 * @return                 OrderVO Requested Order
 	 */
 		@Override
 		@PreAuthorize("hasRole('USER')")

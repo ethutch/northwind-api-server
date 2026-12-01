@@ -10,8 +10,12 @@ app:
       - username: prometheus
         password: $2y$10$rmxwaAiArd2bWzgPzhUHCO.rH8SSbiOsYGVOG6JMsK6rB0g8VphNS
         roles: ACTUATOR
+    keycloak:
+      enabled: ${KEYCLOAK_ENABLED:false}
+      issuer: ${KEYCLOAK_ISSUER:http://host.docker.internal:8180/realms/northwind}
+      client-id: ${KEYCLOAK_CLIENT_ID:}
   apicurio:
-    url      : http://host.docker.internal:8081
+    url      : http://host.docker.internal:8083
     group-id : com.jetsys.northwind
     artifacts:
       - OrderEvent
@@ -21,7 +25,7 @@ spring:
   application:
     name: "northwind-api-server"
   datasource:
-    url: "jdbc:postgresql://host.docker.internal:5432/northwind"
+    url: "jdbc:postgresql://host.docker.internal:5432/northwind?charSet=UTF-8&allowEncodingChanges=true"
     username                  : "postgres"
     password                  : "passw0rd!"
     driver-class-name         : org.postgresql.Driver
@@ -40,6 +44,11 @@ spring:
       name: prometheus
       password: passw0rd!
       roles: PROMETHEUS
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: ${KEYCLOAK_JWKS_URI:http://host.docker.internal:8180/realms/northwind/protocol/openid-connect/certs}
+
 
   jpa:
     show-sql: false
@@ -103,7 +112,10 @@ logging:
   level:
     org.hibernate.sql: info
     org.hibernate.orm.results: info
-    org.springframework.security: info
+#    org.springframework.security: TRACE
+#    org.springframework.security.oauth2: TRACE
+    org.springframework.web.client: DEBUG
+
     org.springframework.web: info
     org.springframework.integration              : INFO
     com.jetsys.northwindapiserver: trace
@@ -121,7 +133,7 @@ spring:
     activate:
       on-profile: localTest
   datasource:
-    url: "jdbc:postgresql://localhost:5432/northwind"
+    url: "jdbc:postgresql://localhost:5432/northwind?charSet=UTF-8&allowEncodingChanges=true"
   cloud:
     stream:
       kafka:
@@ -131,7 +143,7 @@ spring:
           producer-properties:
             apicurio:
               registry:
-                url:  http://localhost:8081/apis/registry/v2
+                url:  http://localhost:8083/apis/registry/v2
 
 server:
   port: 18080

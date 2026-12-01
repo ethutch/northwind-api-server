@@ -1,0 +1,33 @@
+$kind: http-request
+url: http://localhost:8180/realms/northwind/protocol/openid-connect/token
+method: POST
+headers:
+  Content-Type: application/x-www-form-urlencoded
+body:
+  type: urlencoded
+  content:
+    grant_type: password
+    client_id: northwind
+    username: terry
+    password: passw0rd!
+scripts:
+  - type: afterResponse
+    code: |-
+      // Parse the response body as JSON
+      const response = pm.response.json();
+
+      // Option A: if your JSON has   "token": "eyJhb..."
+      if (response.token) {
+          pm.environment.set("jwt", response.token);
+      }
+
+      // Option B: if your JSON has   "access_token": "eyJhb..." (common in OAuth/JWT)
+      // pm.environment.set("jwt", response.access_token);
+
+      // Optional: also save just the Bearer part for convenience
+      pm.environment.set("bearer_jwt", "Bearer " + response.token);
+
+      // Optional: pretty console log so you can see it worked
+      console.log("JWT saved to variable 'jwt':", response.token);
+    language: text/javascript
+order: 3000

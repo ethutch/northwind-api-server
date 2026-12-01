@@ -1,0 +1,13 @@
+$kind: http-request
+url: http://localhost:8080/actuator/info
+method: GET
+headers:
+  - key: Authorization
+    value: Bearer {{jwt}}
+    disabled: true
+auth:
+  type: basic
+  credentials:
+    username: prometheus
+    password: "{{auth_password_124j}}"
+order: 2000

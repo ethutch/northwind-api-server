@@ -1,0 +1,6 @@
+name: Local
+values:
+  - key: jwt
+    value: ''
+  - key: bearer_jwt
+    value: ''

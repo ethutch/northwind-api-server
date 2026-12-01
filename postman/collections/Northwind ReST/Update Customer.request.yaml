@@ -1,0 +1,24 @@
+$kind: http-request
+url: http://localhost:8080/api/v1/customer/ORCL
+method: PUT
+headers:
+  - key: Authorization
+    value: Bearer {{jwt}}
+    disabled: true
+body:
+  type: json
+  content: |-
+    {
+        "customerId": "ORCL",
+        "companyName": "Oracle Inc",
+        "contactName": "Larry 10 Ellison",
+        "contactTitle": "CEO",
+        "address": "10 Park AV",
+        "city": "New York",
+        "region": "New York",
+        "postalCode": "25061",
+        "country": "US",
+        "phone": "1-205-944-1234",
+        "fax": "1-204-944-9876"
+    }
+order: 7000

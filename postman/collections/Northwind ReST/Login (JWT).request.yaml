@@ -1,0 +1,24 @@
+$kind: http-request
+url: http://localhost:8080/auth/login
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "username": "alice",
+      "password": "password1"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const response = pm.response.json();
+      const rawToken = response.token || response.access_token;
+
+      if (!rawToken) {
+          console.error("No 'token' or 'access_token' found in response:", response);
+      } else {
+          pm.environment.set("jwt", rawToken);
+          console.log("Saved raw JWT to environment variable 'jwt'.");
+      }
+    language: text/javascript
+order: 2000

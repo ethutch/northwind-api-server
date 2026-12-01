@@ -1,0 +1,24 @@
+$kind: http-request
+url: http://localhost:8080/api/v1/customer
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{jwt}}
+    disabled: true
+body:
+  type: json
+  content: |-
+    {
+        "customerId": "Kres9",
+        "companyName": "Krest Inc",
+        "contactName": "Mr. Bird",
+        "contactTitle": "King",
+        "address": "1 The Bird Way",
+        "city": "Bird Town",
+        "region": "BirdState",
+        "postalCode": "11111",
+        "country": "US",
+        "phone": "12059441234",
+        "fax": "12049449876"
+    }
+order: 6000

@@ -56,10 +56,7 @@ public class CustomerControllerImpl implements CustomerController {
 	public ResponseEntity<CustomerVO> getCustomer(@PathVariable String id) {
 
 		log.debug("Get single customer:{} entry", id);
-		return customerService.findById(id)
-				.map(ResponseEntity::ok)
-				.orElseGet(() -> ResponseEntity.notFound()
-						.build());
+		return ResponseEntity.of(customerService.findById(id));
 	}
 
 

@@ -1,0 +1,10 @@
+$kind: http-request
+url: http://localhost:8080/actuator/health
+method: GET
+headers:
+  - key: Authorization
+    value: Bearer {{jwt}}
+    disabled: true
+auth:
+  type: noauth
+order: 1000
