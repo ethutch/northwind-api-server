@@ -156,6 +156,11 @@ password authentication for Actuator endpoints.
 Server.  In this example a Postman login is provided to hit the Keycloak server also running in Docker.  That server needs to authenticate the
 user/password provided and assign the USER Role.  If that happens the OAUTH2 user will receive the same ROLE_USER as we assign in Filter #3.
 
+**NOTE:** Spring Security is rigid in validating the JWT issuer.  This causes unique problems for local development with Keycloak running
+in a container.  The pod must contact keycloak using the Docker DNS name host.docker.internal.  But if you override the KC_URL it will be
+impossible to use the keycloak web admin from localhost.  The best solution is to add host.docker.internal as an alias for 127.0.0.1 in 
+the /etc/hosts file.
+
 3. This is a truly trivial filter as it works with hard coded user/password combinations provided in the application.yaml.  This was the
 initial security provided as it exercises Spring Security without external requirements and was good enough for the demo.  This example
 does provide more utility than is initially apparent because it does not have to work with hard coded users.  The plumbing as shown can be
