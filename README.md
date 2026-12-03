@@ -141,6 +141,29 @@ Note that we are using a CorrelationInterceptor to pull a unique request identif
 One final point worth mentioning is the use of a log ***Marker*** in the PUT endpoint of the CustomerController.  Markers like this are a little known global callout that can make scraping logs much easier.  
 
 
+## Security
+Spring Boot 3 has very significant breaking changes from version 2.  If upgrading an existing application much of the effort is often spent
+in security.  This app provides **THREE** Security Filter chains with URL matching.
+
+1. The first is a simple chain that secures some Actuator endpoints.  Actuator endpoints are enormously helpful and it is encouraged to expose them even in production.  For example the log level can be changed to cause a pod that is in trouble to start producing more detailed logging.
+This is an obvious benefit over changing static log levels and restarting the pod as overwhelming logs could be generated before, or even if, 
+the problem recurs.
+
+At the same time we don't want to expose any endpoints without some form of secuirty.  For this example Filter Chain #1 gives simple static
+password authentication for Actuator endpoints.
+
+2. The second filter chain is OAUTH2 based security.  Spring Boot 3 provides almost all the plumbing to make the application an OAUTH Resource
+Server.  In this example a Postman login is provided to hit the Keycloak server also running in Docker.  That server needs to authenticate the
+user/password provided and assign the USER Role.  If that happens the OAUTH2 user will receive the same ROLE_USER as we assign in Filter #3.
+
+3. This is a truly trivial filter as it works with hard coded user/password combinations provided in the application.yaml.  This was the
+initial security provided as it exercises Spring Security without external requirements and was good enough for the demo.  This example
+does provide more utility than is initially apparent because it does not have to work with hard coded users.  The plumbing as shown can be
+extended to a local database of users and bcrypt'ed passwords by simply wiring in JPA.  This is certainly a use case in a lot of legacy 
+applications even today.
+
+Taken together these three filter chains provide a starting point for real world authentication and authorization. 
+
 ## Lower Level Details
 
 
